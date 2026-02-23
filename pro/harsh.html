@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Food Ordering App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-overlay">
+        <div class="auth-box">
+            <h2 id="auth-title">Login to QuickBite</h2>
+            <input type="email" id="auth-email" placeholder="Email Address">
+            <input type="password" id="auth-pass" placeholder="Password">
+            <button class="primary-btn" onclick="handleAuth()">Enter Store</button>
+            <p onclick="toggleAuthMode()" id="auth-toggle">Don't have an account? Sign Up</p>
+        </div>
+    </div>
+
+    <div id="main-app" style="display: none;">
+        <nav>
+            <div class="logo">QuickBite</div>
+            <input type="text" id="searchBar" placeholder="Search for dishes..." onkeyup="searchFood()">
+            <div class="nav-links">
+                <button onclick="showSection('menu-sec')">Menu</button>
+                <button onclick="showSection('cart-sec')">Cart (<span id="cart-count">0</span>)</button>
+                <button onclick="showSection('history-sec')">Orders</button>
+                <button onclick="showSection('feedback-sec')">Feedback</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <section id="menu-sec" class="active">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="filterCategory('All')">All Items</button>
+                <button class="tab-btn" onclick="filterCategory('Main Course')">Main Course</button>
+                <button class="tab-btn" onclick="filterCategory('Fast Food')">Fast Food</button>
+                <button class="tab-btn" onclick="filterCategory('Desserts')">Desserts</button>
+                <button class="tab-btn" onclick="filterCategory('Beverages')">Beverages</button>
+            </div>
+            <div id="food-container" class="grid"></div>
+        </section>
+
+        <section id="cart-sec">
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <h3>Total Price: ₹<span id="total-price">0</span></h3>
+                <button class="checkout-btn" onclick="placeOrder()">Confirm & Place Order</button>
+            </div>
+        </section>
+
+        <section id="history-sec">
+            <h2>Order History</h2>
+            <div id="history-list"></div>
+        </section>
+
+        <section id="feedback-sec">
+            <div class="feedback-container">
+                <h2>Rate Our Service</h2>
+                <p>We value your opinion!</p>
+                <div class="rating-stars">
+                    <span onclick="setRating(1)">★</span><span onclick="setRating(2)">★</span><span onclick="setRating(3)">★</span><span onclick="setRating(4)">★</span><span onclick="setRating(5)">★</span>
+                </div>
+                <textarea id="feedback-comment" placeholder="Tell us how we can improve..."></textarea>
+                <button class="primary-btn" onclick="submitGlobalFeedback()">Submit Feedback</button>
+                <div id="feedback-success" style="display:none; color: green; margin-top: 15px;">Success! Thank you for the review.</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
